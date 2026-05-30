@@ -1,0 +1,39 @@
+# healthchecker-ai example configuration file
+# Usage: cp config/config.example.yaml config/config.yaml
+
+llm:
+  base_url: "http://192.168.1.47:1234/v1"
+  api_key: "lm-studio"
+  model_id: "qwen/qwen3.5-9b"
+  temperature: 0.2
+  max_tokens: 4096
+  request_timeout: 300
+
+output_dir: "./reports"
+
+# Collector categories to run (empty = all registered collectors).
+# For valid names: healthcheck collectors
+collectors: []
+
+# Languages to additionally translate the report into. English is always produced.
+# Example: ["tr"] also writes assessment_<target>_<ts>.tr.md
+translate_to: []
+
+# Target definitions. Define multiple targets and choose one with
+# "healthcheck run --target <name>".
+targets:
+  # Local machine
+  local:
+    mode: local
+
+  # Example remote server (using an SSH key)
+  web01:
+    mode: ssh
+    host: 10.0.0.10
+    port: 22
+    username: root
+    key_filename: ~/.ssh/id_ed25519
+    # password: "..."             # password if no key (not recommended)
+    # sudo: true                  # use sudo for privileged commands
+    # sudo_password: "..."
+    # known_hosts_policy: reject  # reject | auto_add  (default: reject)

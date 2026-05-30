@@ -1,0 +1,45 @@
+Below is assessment data collected from a Linux target.
+
+TARGET: {target}
+DATE: {timestamp}
+
+The following categories were collected (use these exact names, in this order):
+{categories}
+
+=== COLLECTED DATA ===
+{data}
+=== END OF DATA ===
+
+Based strictly on this data, produce a Markdown assessment report with the
+structure below. Output only the body of the report (no preamble or closing
+remarks outside the report):
+
+## Executive Summary
+- Summarize the overall state of the system in 4-6 bullet points.
+- Highlight the 3-5 most important findings together with their risk level.
+
+## Overall Health Matrix
+Produce a Markdown table (Category | Status | Note) with exactly one row for
+EVERY category listed above, in the same order. Do not omit any category.
+For Status use exactly one of: Good / Attention / At Risk / No Data.
+
+## Detailed Findings
+Create a sub-heading (###) for EVERY category listed above, in the same order.
+Never skip a category. For each category, provide one or more findings.
+If a category has no notable issues, you MUST still include at least one entry
+with Risk: Info that confirms the healthy state and cites supporting evidence;
+do not leave any category without commentary.
+Each finding must use this format:
+- **Finding:** short description
+- **Risk:** Critical/High/Medium/Low/Info
+- **Evidence:** a short quote from the relevant command output
+- **Recommendation:** a concrete remediation step (use "No action required" for
+  healthy Info-level findings)
+
+## Prioritized Action List
+A numbered to-do list ordered by risk level (highest first). If there are no
+actionable items, state that explicitly.
+
+## Notes & Limitations
+List any data that was missing or could not be collected due to insufficient
+privileges or unsupported commands.
