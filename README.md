@@ -6,6 +6,8 @@ AI-powered Linux assessment report generator using **Semantic Kernel** and a
 **local LLM** (LM Studio). It collects system data from a Linux host — locally or
 over SSH — and produces a professional **Markdown** report.
 
+![healthchecker-ai in action](ss.png)
+
 ---
 
 ## English
